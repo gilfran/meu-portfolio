@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gilfran - Engenharia de Computação - Soluções em Tecnologia</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Configuração de fonte padrão (Inter) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc; /* Um fundo bem leve */
+        }
+        /* Efeito de hover suave para links de navegação */
+        .nav-link {
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #1D4ED8; /* Azul escuro no hover */
+            transform: translateY(-2px);
+        }
+        .service-box {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        .service-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2), 0 4px 6px -4px rgba(37, 99, 235, 0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 1. Menu Superior Fixo (Header) -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo/Nome do Profissional -->
+            <div class="text-2xl font-extrabold text-blue-700">
+                Gilfran <span class="text-gray-500 font-medium text-lg">| Eng. Comp.</span>
+            </div>
+
+            <!-- Navegação (Desktop) -->
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#home" class="nav-link text-gray-600">Home</a>
+                <a href="#servicos" class="nav-link text-gray-600">Serviços</a>
+                <a href="#tecnologia" class="nav-link text-gray-600">Tecnologia</a>
+                <a href="#sobre" class="nav-link text-gray-600">Sobre</a>
+                <a href="#cases" class="nav-link text-gray-600">Cases</a>
+                <a href="#contato" class="nav-link text-gray-600">Contato</a>
+            </div>
+
+            <!-- Botão de Contato Destacado (Desktop) -->
+            <a href="#contato" class="hidden md:block bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 shadow-lg">
+                Fale Conosco
+            </a>
+
+            <!-- Menu Mobile (Botão) -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+
+        <!-- Menu Mobile (Dropdown) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <a href="#home" class="block px-4 py-2 text-gray-700 hover:bg-blue-50/50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Home</a>
+            <a href="#servicos" class="block px-4 py-2 text-gray-700 hover:bg-blue-50/50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Serviços</a>
+            <a href="#tecnologia" class="block px-4 py-2 text-gray-700 hover:bg-blue-50/50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Tecnologia</a>
+            <a href="#sobre" class="block px-4 py-2 text-gray-700 hover:bg-blue-50/50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Sobre</a>
+            <a href="#cases" class="block px-4 py-2 text-gray-700 hover:bg-blue-50/50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Cases</a>
+            <a href="#contato" class="block px-4 py-2 text-gray-700 hover:bg-blue-50/50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Contato</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- 2. Seção Home (Hero - similar ao banner principal) -->
+        <section id="home" class="py-24 md:py-36 flex flex-col items-center text-center">
+            <div class="max-w-3xl">
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight text-gray-900">
+                    Soluções Inteligentes em <span class="text-blue-600">Engenharia de Computação</span>
+                </h1>
+                <p class="mt-6 text-xl text-gray-600">
+                    Transformando ideias complexas em realidade digital robusta e escalável. Sua visão, minha expertise em tecnologia.
+                </p>
+                <div class="mt-10 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#contato" class="bg-blue-600 text-white text-lg font-semibold px-8 py-3 rounded-xl shadow-xl hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                        Inicie Seu Projeto Agora
+                    </a>
+                    <a href="#cases" class="border-2 border-blue-600 text-blue-600 text-lg font-semibold px-8 py-3 rounded-xl hover:bg-blue-50 transition duration-300 transform hover:scale-105">
+                        Ver Meus Cases
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Seção Serviços (Services - Grid de Ícones) -->
+        <section id="servicos" class="py-20 border-t border-gray-200">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-4">Serviços Principais</h2>
+            <p class="text-lg text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Minha área de atuação abrange desde a infraestrutura à entrega final do software, garantindo performance e segurança.
+            </p>
+
+            <!-- Grid de Serviços -->
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-6">
+
+                <!-- Serviço 1: DevOps -->
+                <div class="service-box p-6 bg-white rounded-xl text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-cloud-upload-alt text-4xl text-blue-500 mb-3"></i>
+                    <span class="text-base font-semibold text-gray-700">DevOps</span>
+                </div>
+
+                <!-- Serviço 2: Salesforce -->
+                <div class="service-box p-6 bg-white rounded-xl text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-project-diagram text-4xl text-blue-500 mb-3"></i>
+                    <span class="text-base font-semibold text-gray-700">Salesforce</span>
+                </div>
+
+                <!-- Serviço 3: Linux -->
+                <div class="service-box p-6 bg-white rounded-xl text-center flex flex-col items-center justify-center">
+                    <i class="fab fa-linux text-4xl text-blue-500 mb-3"></i>
+                    <span class="text-base font-semibold text-gray-700">Linux</span>
+                </div>
+
+                <!-- Serviço 4: Automação -->
+                <div class="service-box p-6 bg-white rounded-xl text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-robot text-4xl text-blue-500 mb-3"></i>
+                    <span class="text-base font-semibold text-gray-700">Automação</span>
+                </div>
+
+                <!-- Serviço 5: IoT -->
+                <div class="service-box p-6 bg-white rounded-xl text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-wifi text-4xl text-blue-500 mb-3"></i>
+                    <span class="text-base font-semibold text-gray-700">IoT</span>
+                </div>
+
+                <!-- Serviço 6: Desenvolvimento Web -->
+                <div class="service-box p-6 bg-white rounded-xl text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-code text-4xl text-blue-500 mb-3"></i>
+                    <span class="text-base font-semibold text-gray-700">Desenvolvimento Web</span>
+                </div>
+
+                <!-- Serviço 7: E-mail corporativo -->
+                <div class="service-box p-6 bg-white rounded-xl text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-envelope text-4xl text-blue-500 mb-3"></i>
+                    <span class="text-base font-semibold text-gray-700">E-mail Corporativo</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Seção Tecnologia (Technology - Logos/Skills) -->
+        <section id="tecnologia" class="py-20 border-t border-gray-200 bg-gray-50 rounded-xl mt-12 p-8">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-4">Tecnologias que Domino</h2>
+            <p class="text-lg text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Minha stack é focada em performance, segurança e escalabilidade, utilizando as ferramentas mais atuais do mercado.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-8 md:gap-12">
+                <!-- Tecnologias -->
+                <div class="text-center">
+                    <i class="fab fa-react text-5xl text-blue-400"></i>
+                    <p class="mt-2 text-sm font-medium">React / Next.js</p>
+                </div>
+                <div class="text-center">
+                    <i class="fab fa-node-js text-5xl text-green-600"></i>
+                    <p class="mt-2 text-sm font-medium">Node.js / Express</p>
+                </div>
+                <div class="text-center">
+                    <i class="fab fa-aws text-5xl text-orange-500"></i>
+                    <p class="mt-2 text-sm font-medium">AWS / Cloud</p>
+                </div>
+                <div class="text-center">
+                    <i class="fab fa-docker text-5xl text-blue-700"></i>
+                    <p class="mt-2 text-sm font-medium">Docker / Kubernetes</p>
+                </div>
+                <div class="text-center">
+                    <i class="fab fa-python text-5xl text-yellow-500"></i>
+                    <p class="mt-2 text-sm font-medium">Python</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-database text-5xl text-gray-600"></i>
+                    <p class="mt-2 text-sm font-medium">SQL / NoSQL</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Seção Sobre (About) -->
+        <section id="sobre" class="py-20 border-t border-gray-200">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-gray-900 mb-6">Minha Jornada como Engenheiro de Computação</h2>
+                    <p class="text-lg text-gray-600 mb-4">
+                        Formado em Engenharia de Computação e em Análise e Desenvolvimento de sistemas, possuo uma paixão por resolver problemas complexos através da tecnologia. Minha experiência abrange desde o desenvolvimento full-stack até a implementação de infraestruturas robustas de DevOps. E aplicação de IA voltada para negócios.
+                    </p>
+                    <p class="text-lg text-gray-600">
+                        Acredito que a tecnologia deve ser uma aliada estratégica, por isso, meu foco é em soluções que geram valor real e sustentável para os negócios, sempre com uma visão de longo prazo em mente.
+                    </p>
+                    <a href="#contato" class="mt-6 inline-block bg-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 transition duration-300">
+                        Conecte-se Comigo
+                    </a>
+                </div>
+                <!-- Placeholder para Foto/Imagem -->
+                <div class="bg-gray-200 rounded-xl h-64 flex items-center justify-center text-gray-500 font-semibold">
+                    [Placeholder para sua foto profissional]
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Seção Cases (Portfolio/Projetos) -->
+        <section id="cases" class="py-20 border-t border-gray-200 bg-blue-50 rounded-xl mt-12 p-8">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-4">Projetos de Destaque (Cases)</h2>
+            <p class="text-lg text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Conheça alguns dos resultados que entreguei, aplicando as tecnologias que domino para solucionar desafios reais.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Case 1 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <h3 class="text-xl font-semibold text-blue-600 mb-2">Plataforma de Automação de Infra</h3>
+                    <p class="text-gray-600 text-sm">Criação de pipelines CI/CD com Kubernetes e Jenkins, reduzindo o tempo de deploy em 70%.</p>
+                    <span class="inline-block mt-4 text-xs font-medium bg-gray-200 text-gray-700 px-3 py-1 rounded-full">DevOps, Docker, Kubernetes</span>
+                </div>
+                <!-- Case 2 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <h3 class="text-xl font-semibold text-blue-600 mb-2">Integração Salesforce Customizada</h3>
+                    <p class="text-gray-600 text-sm">Desenvolvimento de APIs RESTful para conectar o Salesforce a sistemas legados.</p>
+                    <span class="inline-block mt-4 text-xs font-medium bg-gray-200 text-gray-700 px-3 py-1 rounded-full">Salesforce, APIs, Node.js</span>
+                </div>
+                <!-- Case 3 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <h3 class="text-xl font-semibold text-blue-600 mb-2">Sistema IoT de Monitoramento</h3>
+                    <p class="text-gray-600 text-sm">Desenvolvimento de firmware e dashboard web para monitoramento em tempo real de equipamentos.</p>
+                    <span class="inline-block mt-4 text-xs font-medium bg-gray-200 text-gray-700 px-3 py-1 rounded-full">IoT, Python, Desenvolvimento Web</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Seção Contato (Contact) -->
+        <section id="contato" class="py-20 border-t border-gray-200">
+            <div class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-xl shadow-2xl">
+                <h2 class="text-4xl font-bold text-center text-gray-900 mb-2">Vamos Conversar?</h2>
+                <p class="text-lg text-center text-gray-600 mb-8">
+                    Preencha o formulário ou use os contatos abaixo para iniciar uma parceria de sucesso.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Formulário (Placeholder) -->
+                    <div>
+                        <form action="#" method="POST" class="space-y-4">
+                            <div>
+                                <input type="text" placeholder="Seu Nome" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <input type="email" placeholder="Seu E-mail" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <textarea placeholder="Sua Mensagem / Detalhes do Projeto" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" required></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 text-white font-semibold p-3 rounded-lg hover:bg-blue-700 transition duration-300">
+                                Enviar Mensagem
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Informações de Contato -->
+                    <div class="space-y-6 md:mt-0 mt-8">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-map-marker-alt text-2xl text-blue-500"></i>
+                            <span class="text-gray-700">São Paulo, SP - Brasil</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-2xl text-blue-500"></i>
+                            <span class="text-gray-700">contato@gil.eng.br</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone-alt text-2xl text-blue-500"></i>
+                            <span class="text-gray-700">(11) 93619-8730</span>
+                        </div>
+                        <div class="pt-4 space-x-4">
+                            <a href="#" target="_blank" class="text-2xl text-gray-500 hover:text-blue-600 transition duration-300"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" target="_blank" class="text-2xl text-gray-500 hover:text-gray-900 transition duration-300"><i class="fab fa-github"></i></a>
+                            <a href="#" target="_blank" class="text-2xl text-gray-500 hover:text-green-500 transition duration-300"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé (Footer) -->
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center border-t border-gray-800">
+            <p>&copy; 2017 Gilfran Ribeiro da Silva. Engenheiro de Computação CREA-SP: 5071144262. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript para o Menu Mobile -->
+    <script>
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>
